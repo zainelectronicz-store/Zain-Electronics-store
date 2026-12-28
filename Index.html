@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zain Electronics & Electro Gas | زین الیکٹرونکس اینڈ الیکٹرو گیس</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .urdu { font-family: 'Noto Nastaliq Urdu', serif; line-height: 2; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-[#0F172A] text-white sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-[#F97316] flex items-center justify-center font-extrabold text-xl">Z</div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight">Zain Electronics & Electro Gas</h1>
+          <p class="urdu text-xs text-slate-300">زین الیکٹرونکس اینڈ الیکٹرو گیس — چکوال</p>
+        </div>
+      </div>
+
+      <div class="flex-1 max-w-md min-w-[200px]">
+        <input id="searchInput" type="text" placeholder="Search coolers, geysers, hobs..."
+          class="w-full px-3.5 py-2 rounded-lg text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]" />
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openAdminModal()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 border border-slate-700">
+          <i data-lucide="shield" class="w-4 h-4 text-[#F97316]"></i>
+          Admin
+        </button>
+        <button onclick="toggleCart(true)" class="relative px-3.5 py-2 rounded-lg bg-[#F97316] hover:bg-orange-600 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+          <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+          Cart
+          <span id="cartCount" class="ml-1 px-1.5 py-0.5 text-xs rounded-full bg-white text-[#0F172A] font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-r from-[#0F172A] to-slate-800 text-white py-10 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-[#F97316]/20 text-orange-300 text-xs font-semibold mb-3">
+          Karmdad Market, Near Allied Bank, Talagang Road, Chakwal
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold mb-2">Home Appliances, Electric & Electro Gas</h2>
+        <p class="urdu text-slate-200 text-base sm:text-lg mb-4">سپر گولڈن کولرز، واشنگ مشینز، الیکٹرک گیزر، ہobs اور کچن اپلائنسز — براہِ راست واٹس ایپ آرڈر</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://wa.me/923325553810" target="_blank" class="px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold inline-flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            WhatsApp: 0332-5553810
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Filters -->
+  <div class="max-w-7xl mx-auto px-4 pt-6 flex flex-wrap gap-2" id="categoryBar"></div>
+
+  <!-- Products Grid -->
+  <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#0F172A] text-slate-300 py-8 px-4 mt-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-4 text-sm">
+      <div>
+        <p class="font-bold text-white">Zain Electronics & Electro Gas</p>
+        <p class="urdu text-xs mt-1">کرم داد مارکیٹ، نزد الائیڈ بینک، تلہ گنگ روڈ، چکوال</p>
+      </div>
+      <div class="sm:text-right">
+        <p>Phone / WhatsApp: <a href="tel:03325553810" class="text-[#F97316] font-semibold">0332-5553810</a></p>
+        <p class="text-xs text-slate-400 mt-1">Cash on Delivery & Store Pickup Available</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 bg-black/50 z-50 hidden justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="font-bold text-lg">Your Cart</h3>
+        <button onclick="toggleCart(false)" class="p-1 rounded hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+      <div class="border-t pt-4 space-y-3">
+        <div class="flex justify-between font-bold text-base">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">Rs. 0</span>
+        </div>
+        <input id="customerName" type="text" placeholder="Your Name / آپ کا نام" class="w-full px-3 py-2 border rounded-lg text-sm" />
+        <input id="customerAddress" type="text" placeholder="Address in Chakwal / پتہ" class="w-full px-3 py-2 border rounded-lg text-sm" />
+        <button onclick="checkoutWhatsApp()" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">
+          Order via WhatsApp (0332-5553810)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b pb-3 mb-4">
+        <h3 class="font-bold text-lg">Store Admin Panel</h3>
+        <button onclick="closeAdminModal()" class="p-1 rounded hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div id="adminLoginBox" class="space-y-3">
+        <p class="text-sm text-slate-600">Enter Admin PIN (default: <code>1234</code>) to add, edit, or delete products.</p>
+        <div class="flex gap-2">
+          <input id="adminPinInput" type="password" placeholder="PIN" class="px-3 py-2 border rounded-lg text-sm flex-1" />
+          <button onclick="verifyAdminPin()" class="px-4 py-2 rounded-lg bg-[#0F172A] text-white text-sm font-semibold">Unlock</button>
+        </div>
+      </div>
+
+      <div id="adminPanelBox" class="hidden space-y-5">
+        <form onsubmit="addProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-lg border">
+          <input id="newTitle" required placeholder="Product Name" class="px-3 py-2 border rounded-lg text-sm" />
+          <input id="newCategory" required placeholder="Category (Coolers, Geysers, Hobs...)" class="px-3 py-2 border rounded-lg text-sm" />
+          <input id="newPrice" required type="number" placeholder="Price (PKR)" class="px-3 py-2 border rounded-lg text-sm" />
+          <input id="newSpec" placeholder="Spec (e.g. Copper Motor, 2-Yr Warranty)" class="px-3 py-2 border rounded-lg text-sm" />
+          <button type="submit" class="sm:col-span-2 py-2 rounded-lg bg-[#F97316] text-white font-semibold text-sm">+ Add Product</button>
+        </form>
+        <div id="adminProductList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = '923325553810';
+    const STORAGE_KEY = 'zain_store_products_v1';
+    const defaultProducts = [
+      { id: 1, title: 'Super Golden Room Air Cooler', category: 'Coolers', price: 34500, spec: 'Pure Plastic Body, Inverter Ready' },
+      { id: 2, title: 'Super One Asia Air Cooler', category: 'Coolers', price: 31000, spec: 'High Airflow, AC/DC Compatible' },
+      { id: 3, title: 'Super Golden Electric Geyser', category: 'Geysers', price: 42000, spec: 'Heavy Gauge Tank, Auto Cut-off' },
+      { id: 4, title: 'Electric Dish Heater (Multi-Watt)', category: 'Heaters', price: 9500, spec: 'Low Wattage Winter Saver' },
+      { id: 5, title: 'OLX Blue Flame Kitchen Hob', category: 'Electro Gas', price: 26500, spec: 'Tempered Glass, Auto Ignition' },
+      { id: 6, title: 'Automatic Washing Machine & Dryer', category: 'Laundry', price: 48000, spec: 'Copper Motor, Rust-Free Body' }
+    ];
+
+    let products = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultProducts;
+    let activeCategory = 'All';
+    let cart = [];
+
+    function saveProducts() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
